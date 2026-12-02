@@ -1,7 +1,6 @@
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  site: 'https://cokali.gitee.io',
-  base: '/my-site',
+  site: 'https://duanxuan.pages.dev',
   output: 'static',
 });
