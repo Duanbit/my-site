@@ -1,0 +1,27 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+
+const projects = (await getCollection('projects')).sort(
+  (a, b) => (a.data.order ?? 0) - (b.data.order ?? 0)
+);
+---
+
+<Layout title="项目" description="项目作品集">
+  <h1>项目作品集</h1>
+  <p class="muted">从硬件调试到固件、上位机的完整项目记录。</p>
+
+  <div class="grid cols-2" style="margin-top:20px">
+    {projects.map((p) => (
+      <a class="card" href={`/projects/${p.slug}/`}>
+        {p.data.cover && <img src={p.data.cover} alt={p.data.title} style="width:100%;border-radius:8px;margin-bottom:10px" />}
+        <h3>{p.data.title}</h3>
+        <div class="period">{p.data.period}</div>
+        <p>{p.data.summary}</p>
+        <div class="tags">
+          {p.data.stack.slice(0, 6).map((t) => <span class="tag">{t}</span>)}
+        </div>
+      </a>
+    ))}
+  </div>
+</Layout>

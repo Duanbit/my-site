@@ -1,0 +1,27 @@
+---
+import { getCollection } from 'astro:content';
+import { formatDate } from '../../utils/date';
+import Layout from '../../layouts/Layout.astro';
+
+const posts = (await getCollection('blog'))
+  .filter((p) => !p.data.draft)
+  .sort((a, b) => (a.data.date < b.data.date ? 1 : -1));
+---
+
+<Layout title="博客" description="学习笔记与踩坑记录">
+  <h1>博客</h1>
+  <p class="muted">嵌入式学习过程中的踩坑记录、原理解析和项目复盘。</p>
+
+  <div class="grid" style="margin-top:20px">
+    {posts.map((p) => (
+      <a class="card" href={`/blog/${p.slug}/`}>
+        <h3>{p.data.title}</h3>
+        <div class="period">{formatDate(p.data.date)}</div>
+        <p>{p.data.summary}</p>
+        <div class="tags">
+          {p.data.tags.map((t) => <span class="tag">{t}</span>)}
+        </div>
+      </a>
+    ))}
+  </div>
+</Layout>

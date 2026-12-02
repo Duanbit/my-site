@@ -1,0 +1,60 @@
+---
+import { getCollection } from 'astro:content';
+import { formatDate } from '../utils/date';
+import Layout from '../layouts/Layout.astro';
+import { profile } from '../data/profile';
+
+const projects = (await getCollection('projects')).sort(
+  (a, b) => (a.data.order ?? 0) - (b.data.order ?? 0)
+);
+const posts = (await getCollection('blog'))
+  .filter((p) => !p.data.draft)
+  .sort((a, b) => (a.data.date < b.data.date ? 1 : -1))
+  .slice(0, 3);
+---
+
+<Layout>
+  <div class="hero">
+    <img class="avatar" src="/avatar.jpg" alt={`${profile.name}的头像`} />
+    <div>
+      <h1>{profile.name}</h1>
+      <p class="role">{profile.title} · {profile.focus}</p>
+      <p class="tagline">{profile.tagline}</p>
+      <div class="meta">
+        <span>📍 {profile.location}</span>
+        <span>🟢 {profile.status}</span>
+        <a href={`mailto:${profile.email}`}>{profile.email}</a>
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <h2>精选项目</h2>
+    <div class="grid cols-2">
+      {projects.slice(0, 4).map((p) => (
+        <a class="card" href={`/projects/${p.slug}/`}>
+          <h3>{p.data.title}</h3>
+          <div class="period">{p.data.period}</div>
+          <p>{p.data.summary}</p>
+          <div class="tags">
+            {p.data.stack.slice(0, 5).map((t) => <span class="tag">{t}</span>)}
+          </div>
+        </a>
+      ))}
+    </div>
+    <p><a href="/projects">查看全部项目 →</a></p>
+  </section>
+
+  <section>
+    <h2>最新文章</h2>
+    <ul class="list-plain">
+      {posts.map((p) => (
+        <li>
+          <a href={`/blog/${p.slug}/`}>{p.data.title}</a>
+          <span class="muted"> · {formatDate(p.data.date)}</span>
+        </li>
+      ))}
+    </ul>
+    <p><a href="/blog">查看全部文章 →</a></p>
+  </section>
+</Layout>

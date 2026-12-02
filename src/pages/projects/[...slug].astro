@@ -1,0 +1,39 @@
+---
+import { getCollection, render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return projects.map((p) => ({
+    params: { slug: p.slug },
+    props: { project: p },
+  }));
+}
+
+const { project } = Astro.props;
+const { Content } = await render(project);
+---
+
+<Layout title={project.data.title} description={project.data.summary}>
+  <a class="back" href="/projects">← 返回项目列表</a>
+
+  <div class="article-head">
+    <h1>{project.data.title}</h1>
+    <div class="article-meta">
+      <span>{project.data.period}</span>
+      {project.data.github && (
+        <a href={project.data.github} target="_blank" rel="noreferrer">GitHub</a>
+      )}
+      {project.data.demo && (
+        <a href={project.data.demo} target="_blank" rel="noreferrer">演示</a>
+      )}
+    </div>
+    <div class="tags">
+      {project.data.stack.map((t) => <span class="tag">{t}</span>)}
+    </div>
+  </div>
+
+  <article class="prose">
+    <Content />
+  </article>
+</Layout>

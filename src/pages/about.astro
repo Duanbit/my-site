@@ -1,0 +1,54 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { profile } from '../data/profile';
+---
+
+<Layout title="简历" description={`${profile.name}的在线简历`}>
+  <article class="prose">
+    <h1>简历</h1>
+    <p class="muted">
+      {profile.education.school} · {profile.education.major} ·
+      {profile.education.period}
+    </p>
+
+    <h2>个人概况</h2>
+    <ul>
+      {profile.summary.map((s) => <li>{s}</li>)}
+    </ul>
+
+    <h2>专业技能</h2>
+    {profile.skills.map((g) => (
+      <p>
+        <strong>{g.group}：</strong>{g.items.join('、')}
+      </p>
+    ))}
+
+    <h2>教育背景</h2>
+    <p>
+      {profile.education.period}　{profile.education.school}　
+      {profile.education.major}
+    </p>
+    <p class="muted">主修课程：{profile.education.courses}</p>
+
+    <h2>实习经历</h2>
+    <p>
+      <strong>{profile.internship.company}</strong> · {profile.internship.role}
+      <span class="muted">　{profile.internship.period}</span>
+    </p>
+    <ul>
+      {profile.internship.points.map((p) => <li>{p}</li>)}
+    </ul>
+
+    <h2>获奖与证书</h2>
+    <ul>
+      {profile.awards.map((a) => <li>{a}</li>)}
+    </ul>
+
+    <h2>联系方式</h2>
+    <ul class="list-plain">
+      <li>邮箱：<a href={`mailto:${profile.email}`}>{profile.email}</a></li>
+      <li>GitHub：<a href={profile.github} target="_blank" rel="noreferrer">{profile.github}</a></li>
+      <li>Gitee：<a href={profile.gitee} target="_blank" rel="noreferrer">{profile.gitee}</a></li>
+    </ul>
+  </article>
+</Layout>
