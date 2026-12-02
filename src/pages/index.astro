@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import { withBase } from '../utils/url';
 import { formatDate } from '../utils/date';
 import Layout from '../layouts/Layout.astro';
 import { profile } from '../data/profile';
@@ -15,7 +16,7 @@ const posts = (await getCollection('blog'))
 
 <Layout>
   <div class="hero">
-    <img class="avatar" src="/avatar.jpg" alt={`${profile.name}的头像`} />
+    <img class="avatar" src={withBase("/avatar.jpg")} alt={`${profile.name}的头像`} />
     <div>
       <h1>{profile.name}</h1>
       <p class="role">{profile.title} · {profile.focus}</p>
@@ -32,7 +33,7 @@ const posts = (await getCollection('blog'))
     <h2>精选项目</h2>
     <div class="grid cols-2">
       {projects.slice(0, 4).map((p) => (
-        <a class="card" href={`/projects/${p.slug}/`}>
+        <a class="card" href={withBase(`/projects/${p.slug}/`)}>
           <h3>{p.data.title}</h3>
           <div class="period">{p.data.period}</div>
           <p>{p.data.summary}</p>
@@ -42,7 +43,7 @@ const posts = (await getCollection('blog'))
         </a>
       ))}
     </div>
-    <p><a href="/projects">查看全部项目 →</a></p>
+    <p><a href={withBase("/projects")}>查看全部项目 →</a></p>
   </section>
 
   <section>
@@ -50,11 +51,11 @@ const posts = (await getCollection('blog'))
     <ul class="list-plain">
       {posts.map((p) => (
         <li>
-          <a href={`/blog/${p.slug}/`}>{p.data.title}</a>
+          <a href={withBase(`/blog/${p.slug}/`)}>{p.data.title}</a>
           <span class="muted"> · {formatDate(p.data.date)}</span>
         </li>
       ))}
     </ul>
-    <p><a href="/blog">查看全部文章 →</a></p>
+    <p><a href={withBase("/blog")}>查看全部文章 →</a></p>
   </section>
 </Layout>

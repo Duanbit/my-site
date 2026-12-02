@@ -1,5 +1,6 @@
 ---
 import { getCollection, render } from 'astro:content';
+import { withBase } from '../../utils/url';
 import Layout from '../../layouts/Layout.astro';
 
 export async function getStaticPaths() {
@@ -15,7 +16,7 @@ const { Content } = await render(project);
 ---
 
 <Layout title={project.data.title} description={project.data.summary}>
-  <a class="back" href="/projects">← 返回项目列表</a>
+  <a class="back" href={withBase("/projects")}>← 返回项目列表</a>
 
   <div class="article-head">
     <h1>{project.data.title}</h1>

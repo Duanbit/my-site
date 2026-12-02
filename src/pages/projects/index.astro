@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import { withBase } from '../../utils/url';
 import Layout from '../../layouts/Layout.astro';
 
 const projects = (await getCollection('projects')).sort(
@@ -13,8 +14,8 @@ const projects = (await getCollection('projects')).sort(
 
   <div class="grid cols-2" style="margin-top:20px">
     {projects.map((p) => (
-      <a class="card" href={`/projects/${p.slug}/`}>
-        {p.data.cover && <img src={p.data.cover} alt={p.data.title} style="width:100%;border-radius:8px;margin-bottom:10px" />}
+      <a class="card" href={withBase(`/projects/${p.slug}/`)}>
+        {p.data.cover && <img src={withBase(p.data.cover)} alt={p.data.title} style="width:100%;border-radius:8px;margin-bottom:10px" />}
         <h3>{p.data.title}</h3>
         <div class="period">{p.data.period}</div>
         <p>{p.data.summary}</p>

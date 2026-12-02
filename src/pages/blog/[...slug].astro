@@ -1,5 +1,6 @@
 ---
 import { getCollection, render } from 'astro:content';
+import { withBase } from '../../utils/url';
 import { formatDate } from '../../utils/date';
 import Layout from '../../layouts/Layout.astro';
 
@@ -16,7 +17,7 @@ const { Content } = await render(post);
 ---
 
 <Layout title={post.data.title} description={post.data.summary}>
-  <a class="back" href="/blog">← 返回博客</a>
+  <a class="back" href={withBase("/blog")}>← 返回博客</a>
 
   <div class="article-head">
     <h1>{post.data.title}</h1>

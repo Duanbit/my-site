@@ -1,9 +1,10 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { withBase } from '../utils/url';
 ---
 
 <Layout title="页面不存在">
   <h1>404</h1>
   <p class="muted">这个页面不存在，可能链接过期了。</p>
-  <p><a class="btn" href="/">回到首页</a></p>
+  <p><a class="btn" href={withBase("/")}>回到首页</a></p>
 </Layout>
