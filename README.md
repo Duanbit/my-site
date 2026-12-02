@@ -1,5 +1,7 @@
 # my-site · 个人网站
 
+线上地址：https://my-site.214210106.workers.dev
+
 在线简历 + 项目作品集 + 博客，基于 Astro 静态站。
 
 ## 开发
