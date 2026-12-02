@@ -65,3 +65,14 @@ summary: 一句话摘要
 - Netlify Drop：把 `dist` 文件夹拖进 https://app.netlify.com/drop
 - Vercel：导入仓库即可
 - Gitee Pages：国内访问快，需实名
+
+## 一键脚本
+
+| 脚本 | 用途 | 怎么用 |
+|---|---|---|
+| `1-本地预览.bat` | 本地看效果 | 双击，浏览器打开 http://localhost:4321，Ctrl+C 停止 |
+| `2-发布上线.bat` | 提交 + 构建 + 部署两个站 | 双击，输入更新说明，回车，等完成 |
+
+> `2-发布上线.bat` 会：git push（触发 Cloudflare）→ npm run build → tcb deploy（CloudBase）。
+
+日常流程：改内容 → 双击 `1-本地预览.bat` 检查 → 双击 `2-发布上线.bat` 上线。
